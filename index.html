@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ALBTECHNG | Portfolio — Innovative Insight Action</title>
+
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet" />
+
+  <!-- Main styles -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav__content">
+      <div class="logo">
+        <a href="#"><img src="assets/logo.png" alt="ALBTECHNG Logo" /></a>
+        <span class="brand">ALBTECHNG</span>
+      </div>
+      <input type="checkbox" id="check" />
+      <label for="check" class="checkbox" aria-label="open menu"><i class="ri-menu-line"></i></label>
+      <ul class="nav-links">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#showcase">Portfolio</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="hero" class="section hero reveal">
+    <div class="section__container hero__container">
+      <div class="content">
+        <p class="subtitle">HELLO</p>
+        <h1 class="title">
+          We’re <span>ALBTECHNG</span><br />
+          Creative Web, Cybersecurity & Digital Studio
+        </h1>
+        <p class="description">
+          We build high-performing websites & apps, protect your business with modern cybersecurity,
+          and power growth through design & digital marketing.
+        </p>
+
+        <div class="action__btns">
+          <a class="btn btn-primary" href="https://wa.me/2349033430603" target="_blank" rel="noopener">
+            <i class="ri-whatsapp-line"></i> Hire Us
+          </a>
+          <a class="btn btn-ghost" href="#showcase"><i class="fa-solid fa-images"></i> View Portfolio</a>
+          <a class="btn btn-outline" href="assets/resume.pdf" download>
+            <i class="fa-solid fa-file-arrow-down"></i> Download Resume
+          </a>
+        </div>
+      </div>
+
+      <div class="image">
+        <!-- founder.jpg embedded in /assets -->
+        <img src="assets/founder.png" alt="Founder - Abdullahi Shuaibu" />
+      </div>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about" class="section reveal">
+    <div class="section__container narrow">
+      <h2 class="section__title">About Us</h2>
+      <p class="lead">
+        ALBTECHNG is a fast-growing tech firm in Lagos, Nigeria. We deliver website development,
+        apps & software, cybersecurity, graphic design, digital marketing, IT consultancy, and customer support.
+      </p>
+
+      <div class="founder">
+        <img src="assets/founder.png" alt="Founder - Abdullahi Shuaibu" class="founder__img" />
+        <div class="founder__info">
+          <h3>Abdullahi Shuaibu</h3>
+          <p class="muted">Founder & CEO, ALBTECHNG</p>
+          <p>
+            Passionate about solving problems, creating visuals, helping clients, and—most of all—defending
+            organizations against cyber threats.
+          </p>
+          <div class="founder__buttons">
+            <button class="btn btn-outline" onclick="openFounderModal()">
+              <i class="ri-user-3-line"></i> Read Bio
+            </button>
+            <a class="btn btn-primary" href="assets/resume.pdf" download>
+              <i class="fa-solid fa-file-arrow-down"></i> Download Resume
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Founder modal (popup) -->
+  <div id="founderModal" class="modal" role="dialog" aria-modal="true" style="display:none">
+    <div class="modal__content">
+      <button class="modal__close" aria-label="close bio" onclick="closeFounderModal()"><i class="ri-close-line"></i></button>
+      <h3 id="founderModalTitle">Abdullahi Shuaibu</h3>
+      <p>
+        Abdullahi leads ALBTECHNG’s vision for secure, elegant, and measurable technology solutions.
+        His focus spans cybersecurity strategy, modern web stacks, and visual communication that drives business outcomes.
+      </p>
+    </div>
+  </div>
+
+  <!-- PORTFOLIO SHOWCASE -->
+  <section id="showcase" class="section reveal">
+    <div class="section__container">
+      <h2 class="section__title">Portfolio Showcase</h2>
+      <p class="lead">Explore selected projects across web development, graphic design, cybersecurity, and apps.</p>
+
+      <!-- FILTERS -->
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all"><i class="fa-solid fa-shapes"></i> All</button>
+        <button class="filter-btn" data-filter="web"><i class="fa-solid fa-globe"></i> Web Development</button>
+        <button class="filter-btn" data-filter="design"><i class="fa-solid fa-paint-brush"></i> Graphic Design</button>
+        <button class="filter-btn" data-filter="security"><i class="fa-solid fa-shield-halved"></i> Cybersecurity</button>
+        <button class="filter-btn" data-filter="apps"><i class="fa-solid fa-mobile-screen"></i> Apps & Software</button>
+      </div>
+
+      <!-- GRID -->
+      <div id="gallery" class="gallery"><!-- populated by script.js --></div>
+
+      <div class="view-more-wrap">
+        <button id="viewMoreBtn" class="btn btn-ghost"><i class="fa-solid fa-plus"></i> View More</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXISTING SERVICES/PORTFOLIO TEXT -->
+  <section id="portfolio" class="section reveal">
+    <div class="section__container">
+      <h2 class="section__title">Web & Digital Development</h2>
+      <p class="lead">
+        We’ve delivered integrated solutions—from responsive sites and mobile apps to
+        security frameworks and performance marketing—that transform how clients operate online.
+      </p>
+
+      <ul class="icon-list">
+        <li><i class="ri-checkbox-circle-line"></i><strong>Web Development</strong></li>
+        <li><i class="ri-checkbox-circle-line"></i><strong>App & Software Development</strong></li>
+        <li><i class="ri-checkbox-circle-line"></i><strong>Cybersecurity</strong></li>
+        <li><i class="ri-checkbox-circle-line"></i><strong>Digital Marketing</strong></li>
+        <li><i class="ri-checkbox-circle-line"></i><strong>Graphic Design</strong></li>
+        <li><i class="ri-checkbox-circle-line"></i><strong>Gadget Supply</strong></li>
+        <li><i class="ri-checkbox-circle-line"></i><strong>Ongoing Support</strong></li>
+      </ul>
+
+      <h3 class="stack__title">Tech Stack</h3>
+      <div class="stack">
+        <span><i class="ri-html5-line"></i> HTML</span>
+        <span><i class="ri-css3-line"></i> CSS</span>
+        <span><i class="ri-javascript-line"></i> JavaScript</span>
+        <span><i class="ri-wordpress-line"></i> WordPress</span>
+        <span><i class="ri-fire-line"></i> Firebase</span>
+        <span><i class="ri-terminal-box-line"></i> Kali Linux</span>
+        <span><i class="ri-palette-line"></i> Adobe Suite</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="section reveal">
+    <div class="section__container">
+      <h2 class="section__title">Our Services</h2>
+      <div class="services-grid">
+        <div class="service-box"><i class="ri-code-s-slash-line"></i><h4>Web Development</h4></div>
+        <div class="service-box"><i class="ri-smartphone-line"></i><h4>App & Software Development</h4></div>
+        <div class="service-box"><i class="ri-shield-keyhole-line"></i><h4>Cybersecurity</h4></div>
+        <div class="service-box"><i class="ri-megaphone-line"></i><h4>Digital Marketing</h4></div>
+        <div class="service-box"><i class="ri-brush-line"></i><h4>Graphic Design</h4></div>
+        <div class="service-box"><i class="ri-laptop-line"></i><h4>Gadget Supply</h4></div>
+        <div class="service-box"><i class="ri-headphone-line"></i><h4>Ongoing Support</h4></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT (Floating Card style) -->
+  <section id="contact" class="section reveal">
+    <div class="section__container narrow">
+      <h2 class="section__title">Contact Us</h2>
+      <div class="contact-card">
+        <div class="contact-row"><i class="fa-solid fa-phone"></i> <a href="tel:+2349033430603">+2349033430603</a></div>
+        <div class="contact-row"><i class="fa-solid fa-envelope"></i> <a href="mailto:albtech_ng@outlook.com">albtech_ng@outlook.com</a></div>
+        <div class="contact-row"><i class="fa-solid fa-location-dot"></i>
+          <a href="https://maps.google.com/?q=8 Ajibola Close, Kosofe, Lagos, Nigeria" target="_blank" rel="noopener">8 Ajibola Close, Kosofe, Lagos, Nigeria</a>
+        </div>
+
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="https://wa.me/2349033430603" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+          <a class="btn btn-ghost" href="mailto:albtech_ng@outlook.com"><i class="fa-solid fa-paper-plane"></i> Email Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2025 ALBTECHNG. All rights reserved.</p>
+  </footer>
+
+  <!-- Back to top -->
+  <button id="backToTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+  <!-- Main script -->
+  <script src="script.js"></script>
+</body>
+</html>
